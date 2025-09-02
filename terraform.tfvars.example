@@ -1,0 +1,11 @@
+# The GCP project ID where the BigQuery dataset will be created.
+billing_project_id   = "your-gcp-project-id"
+
+# The ID (name) of the BigQuery dataset to create.
+billing_dataset_name = "your_dataset_name"
+
+# The geographic location where the dataset will reside (e.g., 'US', 'EU').
+dataset_location     = "EU"
+
+# The service account email that will be granted viewer access to this dataset.
+service_account_email     = "your-service-account@your-gcp-project-id.iam.gserviceaccount.com"

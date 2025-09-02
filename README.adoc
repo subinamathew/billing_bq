@@ -1,0 +1,92 @@
+= GCP BigQuery Billing Dataset Module
+
+This Terraform module provisions a Google Cloud BigQuery dataset specifically designed to store Google Cloud billing export data. It also grants a specified service account viewer access to this dataset, enabling other services or applications to read the billing information.
+
+== Prerequisites
+
+Before using this module, ensure you have the following:
+
+*   link:https://learn.hashicorp.com/tutorials/terraform/install-cli[Terraform] v1.0+ installed.
+*   link:https://cloud.google.com/sdk/docs/install[Google Cloud SDK] installed and authenticated to your GCP environment.
+*   The BigQuery API (`bigquery.googleapis.com`) enabled in your target Google Cloud project.
+*   A GCP user or service account with sufficient permissions to create BigQuery datasets and manage IAM policies (e.g., `roles/bigquery.admin` or `roles/owner` on the target project).
+*   The service account specified by `service_account_email` must already exist in your GCP project. This module only grants access; it does not create the service account.
+
+== Usage
+
+To use this module, include it in your main Terraform configuration and provide the necessary input variables.
+
+. Create a `terraform.tfvars` file in your root Terraform directory (or the directory where you're running `terraform apply`) based on the `terraform.tfvars.example` provided in this module.
+
+[source,hcl]
+----
+billing_project_id    = "your-gcp-project-id"
+billing_dataset_name  = "your_billing_dataset_name"
+dataset_location      = "US"
+service_account_email = "your-service-account@your-gcp-project-id.iam.gserviceaccount.com"
+----
+
+. Initialize your Terraform workspace:
++
+[source,bash]
+----
+terraform init
+----
+
+. Plan the changes to see what resources will be created:
++
+[source,bash]
+----
+terraform plan -out=tfplan
+----
+
+. Apply the changes to provision the resources:
++
+[source,bash]
+----
+terraform apply tfplan
+----
+
+== Inputs
+
+|===
+| Name | Description | Type | Default | Required
+
+| `billing_project_id`
+| The GCP project ID where the BigQuery dataset will be created.
+| `string`
+| n/a
+| Yes
+
+| `billing_dataset_name`
+| The ID (name) of the BigQuery dataset to create.
+| `string`
+| n/a
+| Yes
+
+| `dataset_location`
+| The geographic location where the dataset will reside (e.g., 'US', 'EU').
+| `string`
+| `"EU"`
+| No
+
+| `service_account_email`
+| The email of the service account that will be granted `roles/bigquery.dataViewer` access to this dataset. This service account must already exist.
+| `string`
+| n/a
+| Yes
+|===
+
+== Resources Created
+
+*   `google_bigquery_dataset`: A BigQuery dataset for billing export data.
+*   `google_bigquery_dataset_iam_member`: Grants `roles/bigquery.dataViewer` to the specified service account on the created dataset.
+
+== Providers
+
+|===
+| Name | Version
+
+| `google`
+| `~> 4.0` (or compatible version)
+|===
